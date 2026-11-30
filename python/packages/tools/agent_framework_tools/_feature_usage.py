@@ -7,3 +7,4 @@ class FeatureIndex(IntEnum):
     """Agent Framework tools-owned feature-usage indexes."""
 
     TOOLS_SHELL = 79
+    TOOLS_DEALPORT = 90

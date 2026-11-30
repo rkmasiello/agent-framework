@@ -255,3 +255,37 @@ loaded into a microVM, called via a hostcall ABI — there is no kernel,
 userland, or shell binary inside). It is the right tier for executing
 generated *code*. For sandboxing *shell* commands, the realistic tier is
 OCI, which `DockerShellTool` provides.
+
+## `DealportSearchTool` and Hosted MCP
+
+`DealportSearchTool` queries cited US private company Records from the
+Dealport API. By default (`preview_only=True`), it calls
+`POST /api/v1/companies/preview` (`$0.00`) to size markets and inspect sample
+Records without balance spend. When `preview_only=False`, it queries
+cursor-paginated Records via `GET /api/v1/companies` (`limit <= 50`) and
+defaults `as_function()` to `approval_mode="always_require"`.
+
+```python
+import asyncio
+from agent_framework import Agent
+from agent_framework.openai import OpenAIChatClient
+from agent_framework_tools.dealport import DealportSearchTool, get_dealport_mcp_tool
+
+
+async def main() -> None:
+    client = OpenAIChatClient(model="gpt-5.4-nano")
+    dealport = DealportSearchTool()  # preview_only=True ($0.00 default)
+    agent = Agent(
+        client=client,
+        instructions="Size US private company markets using cited public-filing Records.",
+        tools=[dealport.as_function()],
+    )
+    result = await agent.run("How many HVAC contractors are in Ohio?")
+    print(result.text)
+
+    # Or connect to Dealport's 47-tool Streamable HTTP MCP server:
+    mcp_tool = get_dealport_mcp_tool(allowed_tools=["preview_companies"])
+
+
+asyncio.run(main())
+```
