@@ -11,4 +11,31 @@ try:
 except importlib.metadata.PackageNotFoundError:
     __version__ = "0.0.0"
 
-__all__ = ["__version__"]
+from .dealport import (
+    DEFAULT_BASE_URL as DEALPORT_DEFAULT_BASE_URL,
+)
+from .dealport import (
+    DEFAULT_MCP_URL as DEALPORT_DEFAULT_MCP_URL,
+)
+from .dealport import (
+    DealportCompanyRecord,
+    DealportSearchError,
+    DealportSearchResponse,
+    DealportSearchResults,
+    DealportSearchTool,
+    DealportSettings,
+    get_dealport_mcp_tool,
+)
+
+__all__ = [
+    "DEALPORT_DEFAULT_BASE_URL",
+    "DEALPORT_DEFAULT_MCP_URL",
+    "DealportCompanyRecord",
+    "DealportSearchError",
+    "DealportSearchResponse",
+    "DealportSearchResults",
+    "DealportSearchTool",
+    "DealportSettings",
+    "__version__",
+    "get_dealport_mcp_tool",
+]
